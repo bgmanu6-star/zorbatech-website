@@ -459,7 +459,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);ba
 .footer{background:#08071F;color:var(--muted-d);padding:72px 0 28px}
 .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid var(--line-d)}
 .foot p{max-width:320px;margin-top:20px;font-size:15.5px}
-.foot h4{font:600 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#fff;margin:6px 0 20px}
+.foot h3{font:600 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#fff;margin:6px 0 20px}
 .foot li{margin-bottom:12px}
 .foot a{text-decoration:none;font-size:15.5px}
 .foot a:hover{color:var(--lime)}
@@ -645,6 +645,18 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);ba
 @media(max-width:700px){.home-services .card ul{display:none}.home-services .card{padding-bottom:20px}.home-services .cards{gap:12px}}
 .btn-ghost-dark{background:transparent;color:var(--navy);border-color:rgba(13,12,43,.3)}.btn-ghost-dark:hover{border-color:var(--navy);background:rgba(13,12,43,.05)}
 </style>
+<style id="a11y-fixes">
+/* touch targets (44px) and small-text fixes */
+.foot a,footer a{display:inline-block;padding:10px 0}
+.foot li{margin-bottom:0}
+header nav a,.top nav a,.nav a{padding-top:14px;padding-bottom:14px}.sl-nav>button{width:44px;height:44px}a.brand,.logo{display:inline-flex;align-items:center;min-height:44px}
+.dots button{position:relative}.dots button::after{content:"";position:absolute;inset:-18px -4px}
+.offerbar .mq-in{padding:13px 0}
+.proof-a,.sl-tx .btn{display:inline-flex;align-items:center;min-height:44px}
+.cd span{font-size:12px}.facts small{font-size:12px}.price .ltag{font-size:12px}.demo .th small{font-size:12px}
+@media(max-width:600px){.why-chips{padding-right:0}.checks li{padding-right:56px}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -683,7 +695,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);ba
 
 <!-- PRICING -->
 <section class="sec sec-soft on-light" id="pricing">
-  <div class="wrap">
+  <div class="wrap"><h2 class="sr-only">Packages and prices</h2>
     <div class="sec-head center reveal">
       
       <div class="offerbox" data-offer>
@@ -922,15 +934,15 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);ba
         <p>Digital solutions for small business. Websites, mobile apps and software for businesses across India.</p>
       </div>
       <div>
-        <h4>Services</h4>
+        <h3>Services</h3>
         <ul><li><a href="/#services">Websites</a></li><li><a href="/#services">Mobile Apps</a></li><li><a href="/#services">Billing &amp; Stock</a></li><li><a href="/#services">Custom Software</a></li></ul>
       </div>
       <div>
-        <h4>Company</h4>
+        <h3>Company</h3>
         <ul><li><a href="/#demos">Live demos</a></li><li><a href="/about/#why">Why ZorbaTech</a></li><li><a href="#process">Process</a></li><li><a href="#pricing">Packages</a></li><li><a href="/about/#about">About</a></li><li><a href="/blog/">Blog</a></li><li><a href="#faq">FAQ</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li></ul>
       </div>
       <div>
-        <h4>Get in touch</h4>
+        <h3>Get in touch</h3>
         <ul><li>Serving clients across India</li><li><a href="mailto:manu@zorbatech.in">manu@zorbatech.in</a></li><li><a href="#contact">Request a free quote</a></li></ul>
       </div>
     </div>

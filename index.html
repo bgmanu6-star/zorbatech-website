@@ -371,7 +371,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);ba
 .footer{background:#08071F;color:var(--muted-d);padding:72px 0 28px}
 .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid var(--line-d)}
 .foot p{max-width:320px;margin-top:20px;font-size:15.5px}
-.foot h4{font:600 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#fff;margin:6px 0 20px}
+.foot h3{font:600 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#fff;margin:6px 0 20px}
 .foot li{margin-bottom:12px}
 .foot a{text-decoration:none;font-size:15.5px}
 .foot a:hover{color:var(--lime)}
@@ -557,6 +557,18 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);ba
 @media(max-width:700px){.home-services .card ul{display:none}.home-services .card{padding-bottom:20px}.home-services .cards{gap:12px}}
 .btn-ghost-dark{background:transparent;color:var(--navy);border-color:rgba(13,12,43,.3)}.btn-ghost-dark:hover{border-color:var(--navy);background:rgba(13,12,43,.05)}
 </style>
+<style id="a11y-fixes">
+/* touch targets (44px) and small-text fixes */
+.foot a,footer a{display:inline-block;padding:10px 0}
+.foot li{margin-bottom:0}
+header nav a,.top nav a,.nav a{padding-top:14px;padding-bottom:14px}.sl-nav>button{width:44px;height:44px}a.brand,.logo{display:inline-flex;align-items:center;min-height:44px}
+.dots button{position:relative}.dots button::after{content:"";position:absolute;inset:-18px -4px}
+.offerbar .mq-in{padding:13px 0}
+.proof-a,.sl-tx .btn{display:inline-flex;align-items:center;min-height:44px}
+.cd span{font-size:12px}.facts small{font-size:12px}.price .ltag{font-size:12px}.demo .th small{font-size:12px}
+@media(max-width:600px){.why-chips{padding-right:0}.checks li{padding-right:56px}}
+.hero-offer{display:none}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -693,10 +705,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);ba
 <article class="slide"><div class="sl-tx"><span class="sl-k">Website</span><h3>Hardware shop website</h3><p>Categories, popular items and a material list sent straight to your WhatsApp.</p><a class="btn btn-dark" href="demos/hardware/" target="_blank" rel="noopener">Open live demo</a></div><div class="sl-mock" style="--c:#22262e;--a:#ff8a1f"><div class="mk-bar"><b></b><b></b><b></b></div><div class="mk-hd">Your Hardware Shop</div><div class="mk-ch"><i>Cement</i><i>Paints</i><i>Pipes</i></div><div class="mk-g"><u></u><u></u><u></u><u></u></div></div></article>
 <article class="slide"><div class="sl-tx"><span class="sl-k">Website</span><h3>Restaurant website</h3><p>Menu with categories, customer favourites and pick-up orders.</p><a class="btn btn-dark" href="demos/restaurant/" target="_blank" rel="noopener">Open live demo</a></div><div class="sl-mock" style="--c:#6b1420;--a:#d4a04a"><div class="mk-bar"><b></b><b></b><b></b></div><div class="mk-hd">Your Restaurant Name</div><div class="mk-ch"><i>Starters</i><i>Mains</i><i>Desserts</i></div><div class="mk-g"><u></u><u></u><u></u><u></u></div></div></article>
 <article class="slide"><div class="sl-tx"><span class="sl-k">Website</span><h3>Clinic website</h3><p>Services, doctor profile, timings and an appointment request form.</p><a class="btn btn-dark" href="demos/clinic/" target="_blank" rel="noopener">Open live demo</a></div><div class="sl-mock" style="--c:#0b7a85;--a:#7fd0d8"><div class="mk-bar"><b></b><b></b><b></b></div><div class="mk-hd">Your Clinic Name</div><div class="mk-ch"><i>Services</i><i>Doctors</i><i>Book</i></div><div class="mk-g"><u></u><u></u><u></u><u></u></div></div></article>
-<article class="slide"><div class="sl-tx"><span class="sl-k">Online store</span><h3>Online store (Zorbakart style)</h3><p>Product grid, categories, cart and orders sent on WhatsApp. Ready for dropshipping stores.</p><a class="btn btn-dark" href="demos/store/" target="_blank" rel="noopener">Open live demo</a></div><div class="sl-mock" style="--c:#e4572e;--a:#ffd7c9"><div class="mk-bar"><b></b><b></b><b></b></div><div class="mk-hd">Your Online Store</div><div class="mk-ch"><i>Home</i><i>Kitchen</i><i>Gadgets</i></div><div class="mk-g"><u></u><u></u><u></u><u></u></div></div></article>
+<article class="slide"><div class="sl-tx"><span class="sl-k">Online store</span><h3>Online store (Zorbakart style)</h3><p>Product grid, categories, cart and orders sent on WhatsApp. Ready for dropshipping stores.</p><a class="btn btn-dark" href="demos/store/" target="_blank" rel="noopener">Open live demo</a></div><div class="sl-mock" style="--c:#C4421E;--a:#ffd7c9"><div class="mk-bar"><b></b><b></b><b></b></div><div class="mk-hd">Your Online Store</div><div class="mk-ch"><i>Home</i><i>Kitchen</i><i>Gadgets</i></div><div class="mk-g"><u></u><u></u><u></u><u></u></div></div></article>
 <article class="slide"><div class="sl-tx"><span class="sl-k">App</span><h3>Stock register app</h3><p>Record stock in and out, low-stock alerts, Excel reports. Works on any phone.</p><a class="btn btn-dark" href="demos/stock/" target="_blank" rel="noopener">Open live demo</a></div><div class="sl-mock" style="--c:#0D0C2B;--a:#C6F432"><div class="mk-bar"><b></b><b></b><b></b></div><div class="mk-hd">StockBook</div><div class="mk-ch"><i>In</i><i>Out</i><i>Alerts</i></div><div class="mk-g"><u></u><u></u><u></u><u></u></div></div></article>
 <article class="slide"><div class="sl-tx"><span class="sl-k">App</span><h3>GST billing app</h3><p>Pick items, make a GST bill, see today's sales and tax collected.</p><a class="btn btn-dark" href="demos/billing/" target="_blank" rel="noopener">Open live demo</a></div><div class="sl-mock" style="--c:#0b6bcb;--a:#5aa8f0"><div class="mk-bar"><b></b><b></b><b></b></div><div class="mk-hd">QuickBill</div><div class="mk-ch"><i>Bills</i><i>Items</i><i>Tax</i></div><div class="mk-g"><u></u><u></u><u></u><u></u></div></div></article>
-<article class="slide"><div class="sl-tx"><span class="sl-k">App</span><h3>Customer credit ledger</h3><p>Track who owes you, record payments, see total dues at a glance.</p><a class="btn btn-dark" href="demos/khata/" target="_blank" rel="noopener">Open live demo</a></div><div class="sl-mock" style="--c:#0f8a5f;--a:#6fd3a8"><div class="mk-bar"><b></b><b></b><b></b></div><div class="mk-hd">KhataBook</div><div class="mk-ch"><i>Dues</i><i>Paid</i><i>Total</i></div><div class="mk-g"><u></u><u></u><u></u><u></u></div></div></article>
+<article class="slide"><div class="sl-tx"><span class="sl-k">App</span><h3>Customer credit ledger</h3><p>Track who owes you, record payments, see total dues at a glance.</p><a class="btn btn-dark" href="demos/khata/" target="_blank" rel="noopener">Open live demo</a></div><div class="sl-mock" style="--c:#0B7A53;--a:#6fd3a8"><div class="mk-bar"><b></b><b></b><b></b></div><div class="mk-hd">KhataBook</div><div class="mk-ch"><i>Dues</i><i>Paid</i><i>Total</i></div><div class="mk-g"><u></u><u></u><u></u><u></u></div></div></article>
 <article class="slide"><div class="sl-tx"><span class="sl-k">App</span><h3>Appointment booking</h3><p>Day-wise slots. Book or cancel in one tap and see expected income.</p><a class="btn btn-dark" href="demos/appointments/" target="_blank" rel="noopener">Open live demo</a></div><div class="sl-mock" style="--c:#b4326e;--a:#f08ab4"><div class="mk-bar"><b></b><b></b><b></b></div><div class="mk-hd">Your Salon Name</div><div class="mk-ch"><i>10:00</i><i>11:00</i><i>12:00</i></div><div class="mk-g"><u></u><u></u><u></u><u></u></div></div></article>
 <article class="slide"><div class="sl-tx"><span class="sl-k">App</span><h3>Attendance and salary</h3><p>Mark staff present, absent or half day. Salary is calculated for you.</p><a class="btn btn-dark" href="demos/attendance/" target="_blank" rel="noopener">Open live demo</a></div><div class="sl-mock" style="--c:#5b3fd0;--a:#a897f2"><div class="mk-bar"><b></b><b></b><b></b></div><div class="mk-hd">StaffDesk</div><div class="mk-ch"><i>Present</i><i>Absent</i><i>Half</i></div><div class="mk-g"><u></u><u></u><u></u><u></u></div></div></article>
 <article class="slide"><div class="sl-tx"><span class="sl-k">App</span><h3>Instalment collection</h3><p>For shops that sell on weekly or monthly instalments. Area-wise customers, due-today list, reminders and WhatsApp messages.</p><a class="btn btn-dark" href="demos/instalment/" target="_blank" rel="noopener">Open live demo</a></div><div class="sl-mock" style="--c:#0f6b4f;--a:#6fd3a8"><div class="mk-bar"><b></b><b></b><b></b></div><div class="mk-hd">Instalment Book</div><div class="mk-ch"><i>Today</i><i>Areas</i><i>Dues</i></div><div class="mk-g"><u></u><u></u><u></u><u></u></div></div></article>
@@ -825,15 +837,15 @@ setInterval(function(){if(!paused&&!document.hidden&&!matchMedia("(prefers-reduc
         <p>Digital solutions for small business. Websites, mobile apps and software for businesses across India.</p>
       </div>
       <div>
-        <h4>Services</h4>
+        <h3>Services</h3>
         <ul><li><a href="#services">Websites</a></li><li><a href="#services">Mobile Apps</a></li><li><a href="#services">Billing &amp; Stock</a></li><li><a href="#services">Custom Software</a></li></ul>
       </div>
       <div>
-        <h4>Company</h4>
+        <h3>Company</h3>
         <ul><li><a href="#demos">Live demos</a></li><li><a href="/about/#why">Why ZorbaTech</a></li><li><a href="/about/#process">Process</a></li><li><a href="/pricing/">Packages</a></li><li><a href="/about/#about">About</a></li><li><a href="/blog/">Blog</a></li><li><a href="/pricing/#faq">FAQ</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li></ul>
       </div>
       <div>
-        <h4>Get in touch</h4>
+        <h3>Get in touch</h3>
         <ul><li>Serving clients across India</li><li><a href="mailto:manu@zorbatech.in">manu@zorbatech.in</a></li><li><a href="#contact">Request a free quote</a></li></ul>
       </div>
     </div>
