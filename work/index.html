@@ -569,6 +569,20 @@ header nav a,.top nav a,.nav a{padding-top:14px;padding-bottom:14px}.sl-nav>butt
 @media(max-width:600px){.why-chips{padding-right:0}.checks li{padding-right:56px}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
+<style id="zee-css">
+.zee-float{animation:zeebob 3.6s ease-in-out infinite;transform-origin:50% 92%}
+@keyframes zeebob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1.5deg)}}
+.zee-hero{position:absolute;right:84px;bottom:-4px;width:clamp(104px,10.5vw,138px);z-index:3}
+.zee-hero img,.zee-side img,.zee-in img{display:block;width:100%;height:auto}
+.zee-say{position:absolute;right:88%;top:22%;display:flex;align-items:center;min-height:44px;padding:8px 14px;background:#fff;color:#0D0C2B;border:2px solid #0D0C2B;border-radius:16px 16px 4px 16px;font:600 14px/1.2 var(--body,system-ui);text-decoration:none;white-space:nowrap}
+.zee-say:hover{background:#C6F432}
+.page-hero .wrap{position:relative}
+.zee-side{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);width:clamp(150px,20vw,230px)}
+.zee-in{width:min(220px,60%);margin-top:20px}
+@media(max-width:820px){.zee-hero{width:92px;bottom:6px;right:76px}.zee-say{font-size:13px;padding:6px 12px}.zee-side{width:120px;opacity:.95}}
+@media(max-width:520px){.zee-side{display:none}.zee-say{display:none}}
+@media(prefers-reduced-motion:reduce){.zee-float{animation:none}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -603,7 +617,7 @@ header nav a,.top nav a,.nav a{padding-top:14px;padding-bottom:14px}.sl-nav>butt
 
 <main id="main">
 <!-- PAGE HERO -->
-<section class="page-hero"><div class="wrap"><span class="eyebrow">Our work</span><h1>Projects we have built and run</h1><p>Real products in use today, built by ZorbaTech.</p></div></section>
+<section class="page-hero"><div class="wrap"><span class="eyebrow">Our work</span><h1>Projects we have built and run</h1><p>Real products in use today, built by ZorbaTech.</p><div class="zee-side" aria-hidden="true"><img class="zee-float" src="/images/zee/zee-app.webp" alt="" width="640" height="625" loading="eager" decoding="async"></div></div></section>
 
 <!-- WORK -->
 <section class="sec sec-soft on-light" id="work">

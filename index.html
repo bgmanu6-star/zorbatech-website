@@ -604,6 +604,20 @@ header nav a,.top nav a,.nav a{padding-top:14px;padding-bottom:14px}.sl-nav>butt
 @media(max-width:600px){.why-chips{padding-right:0}.checks li{padding-right:56px}}
 .hero-offer{display:none}
 </style>
+<style id="zee-css">
+.zee-float{animation:zeebob 3.6s ease-in-out infinite;transform-origin:50% 92%}
+@keyframes zeebob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1.5deg)}}
+.zee-hero{position:absolute;right:84px;bottom:-4px;width:clamp(104px,10.5vw,138px);z-index:3}
+.zee-hero img,.zee-side img,.zee-in img{display:block;width:100%;height:auto}
+.zee-say{position:absolute;right:88%;top:22%;display:flex;align-items:center;min-height:44px;padding:8px 14px;background:#fff;color:#0D0C2B;border:2px solid #0D0C2B;border-radius:16px 16px 4px 16px;font:600 14px/1.2 var(--body,system-ui);text-decoration:none;white-space:nowrap}
+.zee-say:hover{background:#C6F432}
+.page-hero .wrap{position:relative}
+.zee-side{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);width:clamp(150px,20vw,230px)}
+.zee-in{width:min(220px,60%);margin-top:20px}
+@media(max-width:820px){.zee-hero{width:92px;bottom:6px;right:76px}.zee-say{font-size:13px;padding:6px 12px}.zee-side{width:120px;opacity:.95}}
+@media(max-width:520px){.zee-side{display:none}.zee-say{display:none}}
+@media(prefers-reduced-motion:reduce){.zee-float{animation:none}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -666,6 +680,7 @@ header nav a,.top nav a,.nav a{padding-top:14px;padding-bottom:14px}.sl-nav>butt
       <div class="hchip hc-a float-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b>Low stock alert</b></div>
       <div class="hchip hc-b float-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg><b>Stock updated</b></div>
     </div>
+    <div class="zee-hero"><a class="zee-say" href="#contact">Need a website?</a><img class="zee-float" src="/images/zee/zee-wave.webp" alt="" width="575" height="640" loading="eager" decoding="async"></div>
   </div>
 </section>
 
@@ -830,6 +845,7 @@ setInterval(function(){if(!paused&&!document.hidden&&!matchMedia("(prefers-reduc
           <div><small>Email</small><a href="mailto:manu@zorbatech.in">manu@zorbatech.in</a></div>
         </li>
       </ul>
+      <div class="zee-in" aria-hidden="true"><img class="zee-float" src="/images/zee/zee-support.webp" alt="" width="591" height="640" loading="lazy" decoding="async"></div>
     </div>
 
     <div class="form-card reveal">
