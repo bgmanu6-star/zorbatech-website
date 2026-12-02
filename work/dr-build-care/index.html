@@ -57,6 +57,30 @@ header nav a,.top nav a,.nav a{padding-top:14px;padding-bottom:14px}.sl-nav>butt
 .cd span{font-size:12px}.facts small{font-size:12px}.price .ltag{font-size:12px}.demo .th small{font-size:12px}
 @media(max-width:600px){.why-chips{padding-right:0}.hero .checks li,.hero ul li{padding-right:56px}}
 </style>
+<style id="zee-css">
+.zee-float{animation:zeebob 3.6s ease-in-out infinite;transform-origin:50% 92%}
+@keyframes zeebob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1.5deg)}}
+.zee-hero{position:absolute;right:0;bottom:-4px;width:clamp(104px,10.5vw,138px);z-index:3}
+.zee-hero img,.zee-side img,.zee-in img,.zee-c img{display:block;width:100%;height:auto}
+.zee-say{position:absolute;right:88%;top:22%;display:flex;align-items:center;min-height:44px;padding:8px 14px;background:#fff;color:#0D0C2B;border:2px solid #0D0C2B;border-radius:16px 16px 4px 16px;font:600 14px/1.2 var(--body,system-ui);text-decoration:none;white-space:nowrap}
+.zee-say:hover{background:#C6F432}
+.page-hero .wrap{position:relative}
+.zee-side{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);width:clamp(150px,20vw,230px)}
+.zee-in{width:min(220px,60%);margin-top:20px}
+.zee-sec>.wrap{position:relative}
+.zee-c{position:absolute;right:0;top:-6px;width:clamp(110px,11vw,160px);pointer-events:none;z-index:1}
+.zee-fab{position:fixed;right:max(10px,env(safe-area-inset-right,0px));bottom:max(8px,env(safe-area-inset-bottom,0px));z-index:60;width:clamp(84px,9vw,112px);height:auto;background:none;border:0;border-radius:0;box-shadow:none;display:block;padding:0;transition:opacity .3s,transform .3s}
+.wa-float.zee-fab{width:clamp(84px,9vw,112px);height:auto;background:none;box-shadow:none;border-radius:0;display:block}
+.wa-float.zee-fab:hover,.zee-fab:hover{transform:scale(1.05)}
+.zee-fab img{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35));animation:zeebob 3.6s ease-in-out infinite;transform-origin:50% 92%}
+.zee-fab-say{position:absolute;right:80%;top:10%;display:flex;align-items:center;min-height:44px;padding:8px 14px;background:#fff;color:#0D0C2B;border:2px solid #0D0C2B;border-radius:16px 16px 4px 16px;font:600 14px/1.2 var(--body,system-ui);white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none}
+.zee-fab:hover .zee-fab-say,.zee-fab:focus-visible .zee-fab-say,.zee-fab.zee-intro .zee-fab-say{opacity:1}
+.zee-fab.zee-wait{opacity:0;pointer-events:none;transform:translateY(24px)}
+@media(max-width:900px){.zee-c{display:none}}
+@media(max-width:820px){.zee-hero{width:92px;bottom:6px}.zee-say{font-size:13px;padding:6px 12px}.zee-side{width:120px;opacity:.95}}
+@media(max-width:520px){.zee-side{display:none}.zee-say{display:none}}
+@media(prefers-reduced-motion:reduce){.zee-float,.zee-fab img{animation:none}.zee-fab{transition:none}}
+</style>
 </head>
 <body>
 <header class="top"><div class="in"><a class="brand" href="/">Zorba<i>Tech</i></a><nav><a href="/work/">Our work</a><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a></nav></div></header>
@@ -108,5 +132,7 @@ header nav a,.top nav a,.nav a{padding-top:14px;padding-bottom:14px}.sl-nav>butt
 </div>
 </main>
 <footer><div class="in"><span>&copy; 2026 ZorbaTech · India · <a href="mailto:manu@zorbatech.in">manu@zorbatech.in</a> · +91 86102 12131</span><span><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/blog/">Blog</a></span></div></footer>
+<a class="zee-fab zee-wait" href="https://wa.me/918610212131?text=Hi%20ZorbaTech%2C%20I%20would%20like%20to%20know%20more" aria-label="Chat with ZorbaTech on WhatsApp" target="_blank" rel="noopener"><span class="zee-fab-say">Chat on WhatsApp</span><img src="/images/zee/zee-whatsapp.webp" alt="" width="640" height="587" loading="lazy" decoding="async"></a>
+<script>(function(){var f=document.querySelector(".zee-fab");if(!f)return;var shown=false,near=0,els=document.querySelectorAll(".zee-c,.zee-hero,.zee-side,.zee-in");function t(){var w=window.scrollY<380||near>0;f.classList.toggle("zee-wait",w);if(!w&&!shown){shown=true;f.classList.add("zee-intro");setTimeout(function(){f.classList.remove("zee-intro")},5000)}}if("IntersectionObserver"in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){near+=e.isIntersecting?1:-1});near=Math.max(0,near);t()});els.forEach(function(e){o.observe(e)})}t();addEventListener("scroll",t,{passive:true})})();</script>
 </body>
 </html>

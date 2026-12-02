@@ -557,40 +557,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);ba
 @media(max-width:700px){.home-services .card ul{display:none}.home-services .card{padding-bottom:20px}.home-services .cards{gap:12px}}
 .btn-ghost-dark{background:transparent;color:var(--navy);border-color:rgba(13,12,43,.3)}.btn-ghost-dark:hover{border-color:var(--navy);background:rgba(13,12,43,.05)}
 
-/* ---- flying 3D screens: our websites and apps orbit the hero phones ---- */
-.hero .wrap{z-index:1}
-.hero-phones .ph{z-index:1}.hero-phones .hchip{z-index:2}
-.hero .wrap>div:first-child{position:relative;z-index:2}
-.oc{position:absolute;left:0;top:0;transform-style:preserve-3d}
-.oc-in{position:relative;transform-style:preserve-3d}
-.oc-f,.oc-b{-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 24px 50px -20px rgba(0,0,0,.75)}
-.oc-f img{display:block;width:100%;height:auto}
-.oc-web{width:200px}.oc-web .oc-f img{aspect-ratio:16/10;object-fit:cover;object-position:top}
-.oc-bar{display:flex;gap:4px;padding:5px 8px;background:#e9ebf3}.oc-bar b{width:6px;height:6px;border-radius:50%;background:#c3c6d6}.oc-bar b:first-child{background:#ff6b5e}
-.oc-app{width:96px}.oc-app .oc-f{border-radius:16px;border:4px solid #23225a;background:#23225a}.oc-app .oc-f img{border-radius:11px}
-.oc-b{position:absolute;inset:0;transform:rotateY(180deg);display:grid;place-items:center;background:linear-gradient(150deg,#2B2A5E,#15143A);border:1px solid #3a3970}
-.oc-app .oc-b{border-radius:16px}
-.oc-b svg{width:34%;height:auto;max-width:64px}
-.orbit{position:absolute;left:56%;top:50%;width:0;height:0;z-index:0;pointer-events:none;perspective:1500px;--os:1;--or:310px}
-.orbit-tilt{position:absolute;transform-style:preserve-3d;transform:scale(var(--os)) rotateX(-12deg) rotateZ(-7deg)}
-.orbit-ring{transform-style:preserve-3d;animation:zt-orbit 46s linear infinite}
-.orbit .oc{transform:translate(-50%,-50%) rotateY(calc(var(--i) * 36deg)) translateZ(var(--or))}
-.orbit .oc-in{animation:zt-bob 6s ease-in-out calc(var(--i) * -.9s) infinite alternate}
-.fly{position:absolute;inset:0;overflow:hidden;pointer-events:none;perspective:1200px;z-index:0}
-.fly::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,12,43,.88) 0%,rgba(13,12,43,.6) 38%,rgba(13,12,43,0) 62%)}
-.fly .oc{top:var(--top);left:var(--left);opacity:0;transform-style:preserve-3d;animation:zt-fly var(--d) linear var(--dl) infinite}
-.fly .oc-web{width:200px}.fly .oc-app{width:84px}
-@keyframes zt-orbit{to{transform:rotateY(-360deg)}}
-@keyframes zt-bob{from{transform:translateY(-16px) rotateZ(-4deg) rotateX(6deg)}to{transform:translateY(16px) rotateZ(4deg) rotateX(-6deg)}}
-@keyframes zt-fly{
-  0%{opacity:0;transform:translate3d(var(--x0),var(--y0),-300px) rotateY(0) rotateX(18deg) rotateZ(-8deg)}
-  12%{opacity:.6}88%{opacity:.6}
-  100%{opacity:0;transform:translate3d(var(--x1),var(--y1),60px) rotateY(540deg) rotateX(-18deg) rotateZ(8deg)}}
-@media (max-width:960px){.fly::after{background:linear-gradient(180deg,rgba(13,12,43,.85) 0%,rgba(13,12,43,.55) 45%,rgba(13,12,43,0) 70%)}}
-@media (max-width:960px){.orbit{left:50%;--or:360px}}
-@media (max-width:820px){.orbit{--os:.62}}
-@media (max-width:420px){.orbit{--os:.52}}
-@media (prefers-reduced-motion:reduce){.orbit-ring,.orbit .oc-in{animation:none}.fly{display:none}}
 </style>
 <style id="a11y-fixes">
 /* touch targets (44px) and small-text fixes */
@@ -607,16 +573,26 @@ header nav a,.top nav a,.nav a{padding-top:14px;padding-bottom:14px}.sl-nav>butt
 <style id="zee-css">
 .zee-float{animation:zeebob 3.6s ease-in-out infinite;transform-origin:50% 92%}
 @keyframes zeebob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1.5deg)}}
-.zee-hero{position:absolute;right:84px;bottom:-4px;width:clamp(104px,10.5vw,138px);z-index:3}
-.zee-hero img,.zee-side img,.zee-in img{display:block;width:100%;height:auto}
+.zee-hero{position:absolute;right:0;bottom:-4px;width:clamp(104px,10.5vw,138px);z-index:3}
+.zee-hero img,.zee-side img,.zee-in img,.zee-c img{display:block;width:100%;height:auto}
 .zee-say{position:absolute;right:88%;top:22%;display:flex;align-items:center;min-height:44px;padding:8px 14px;background:#fff;color:#0D0C2B;border:2px solid #0D0C2B;border-radius:16px 16px 4px 16px;font:600 14px/1.2 var(--body,system-ui);text-decoration:none;white-space:nowrap}
 .zee-say:hover{background:#C6F432}
 .page-hero .wrap{position:relative}
 .zee-side{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);width:clamp(150px,20vw,230px)}
 .zee-in{width:min(220px,60%);margin-top:20px}
-@media(max-width:820px){.zee-hero{width:92px;bottom:6px;right:76px}.zee-say{font-size:13px;padding:6px 12px}.zee-side{width:120px;opacity:.95}}
+.zee-sec>.wrap{position:relative}
+.zee-c{position:absolute;right:0;top:-6px;width:clamp(110px,11vw,160px);pointer-events:none;z-index:1}
+.zee-fab{position:fixed;right:max(10px,env(safe-area-inset-right,0px));bottom:max(8px,env(safe-area-inset-bottom,0px));z-index:60;width:clamp(84px,9vw,112px);height:auto;background:none;border:0;border-radius:0;box-shadow:none;display:block;padding:0;transition:opacity .3s,transform .3s}
+.wa-float.zee-fab{width:clamp(84px,9vw,112px);height:auto;background:none;box-shadow:none;border-radius:0;display:block}
+.wa-float.zee-fab:hover,.zee-fab:hover{transform:scale(1.05)}
+.zee-fab img{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35));animation:zeebob 3.6s ease-in-out infinite;transform-origin:50% 92%}
+.zee-fab-say{position:absolute;right:80%;top:10%;display:flex;align-items:center;min-height:44px;padding:8px 14px;background:#fff;color:#0D0C2B;border:2px solid #0D0C2B;border-radius:16px 16px 4px 16px;font:600 14px/1.2 var(--body,system-ui);white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none}
+.zee-fab:hover .zee-fab-say,.zee-fab:focus-visible .zee-fab-say,.zee-fab.zee-intro .zee-fab-say{opacity:1}
+.zee-fab.zee-wait{opacity:0;pointer-events:none;transform:translateY(24px)}
+@media(max-width:900px){.zee-c{display:none}}
+@media(max-width:820px){.zee-hero{width:92px;bottom:6px}.zee-say{font-size:13px;padding:6px 12px}.zee-side{width:120px;opacity:.95}}
 @media(max-width:520px){.zee-side{display:none}.zee-say{display:none}}
-@media(prefers-reduced-motion:reduce){.zee-float{animation:none}}
+@media(prefers-reduced-motion:reduce){.zee-float,.zee-fab img{animation:none}.zee-fab{transition:none}}
 </style>
 </head>
 <body>
@@ -653,7 +629,6 @@ header nav a,.top nav a,.nav a{padding-top:14px;padding-bottom:14px}.sl-nav>butt
 <main id="main">
 <!-- HERO -->
 <section class="hero">
-  <div class="fly" aria-hidden="true"><div class="oc oc-web" style="--x0:-30vw;--y0:70%;--x1:45vw;--y1:-20%;--d:34s;--dl:-4s;--top:0;--left:0"><div class="oc-in"><div class="oc-f"><i class="oc-bar"><b></b><b></b><b></b></i><img src="/images/fly/web-zorbakart.webp" alt="" width="512" height="320" decoding="async" fetchpriority="low"></div><div class="oc-b"><svg viewBox="140 263 316 316"><use href="#zt-mark"/></svg></div></div></div><div class="oc oc-app" style="--x0:20vw;--y0:110%;--x1:-10vw;--y1:-60%;--d:28s;--dl:-15s;--top:0;--left:30%"><div class="oc-in"><div class="oc-f"><img src="/images/fly/app-attendance.webp" alt="" width="234" height="480" decoding="async" fetchpriority="low"></div><div class="oc-b"><svg viewBox="140 263 316 316"><use href="#zt-mark"/></svg></div></div></div><div class="oc oc-app" style="--x0:-20vw;--y0:-40%;--x1:30vw;--y1:120%;--d:38s;--dl:-9s;--top:0;--left:10%"><div class="oc-in"><div class="oc-f"><img src="/images/fly/app-instalment.webp" alt="" width="234" height="480" decoding="async" fetchpriority="low"></div><div class="oc-b"><svg viewBox="140 263 316 316"><use href="#zt-mark"/></svg></div></div></div><div class="oc oc-app" style="--x0:10vw;--y0:-50%;--x1:-25vw;--y1:110%;--d:31s;--dl:-22s;--top:0;--left:55%"><div class="oc-in"><div class="oc-f"><img src="/images/fly/app-field.webp" alt="" width="234" height="480" decoding="async" fetchpriority="low"></div><div class="oc-b"><svg viewBox="140 263 316 316"><use href="#zt-mark"/></svg></div></div></div><div class="oc oc-web" style="--x0:-35vw;--y0:20%;--x1:40vw;--y1:60%;--d:42s;--dl:-27s;--top:10%;--left:0"><div class="oc-in"><div class="oc-f"><i class="oc-bar"><b></b><b></b><b></b></i><img src="/images/fly/web-clinic.webp" alt="" width="512" height="320" decoding="async" fetchpriority="low"></div><div class="oc-b"><svg viewBox="140 263 316 316"><use href="#zt-mark"/></svg></div></div></div></div>
   <div class="wrap">
     <div>
       <a class="hero-offer" href="/pricing/" data-offer><span>Launch offer</span>Save up to ₹7,000 · first 10 clients · till 31 Jan 2027 →</a>
@@ -674,7 +649,6 @@ header nav a,.top nav a,.nav a{padding-top:14px;padding-bottom:14px}.sl-nav>butt
     </div>
 
     <div class="hero-art hero-phones" aria-hidden="true">
-      <div class="orbit" aria-hidden="true"><div class="orbit-tilt"><div class="orbit-ring"><div class="oc oc-web" style="--i:0"><div class="oc-in"><div class="oc-f"><i class="oc-bar"><b></b><b></b><b></b></i><img src="/images/fly/web-hardware.webp" alt="" width="512" height="320" decoding="async" fetchpriority="low"></div><div class="oc-b"><svg viewBox="140 263 316 316"><use href="#zt-mark"/></svg></div></div></div><div class="oc oc-app" style="--i:1"><div class="oc-in"><div class="oc-f"><img src="/images/fly/app-stock.webp" alt="" width="234" height="480" decoding="async" fetchpriority="low"></div><div class="oc-b"><svg viewBox="140 263 316 316"><use href="#zt-mark"/></svg></div></div></div><div class="oc oc-web" style="--i:2"><div class="oc-in"><div class="oc-f"><i class="oc-bar"><b></b><b></b><b></b></i><img src="/images/fly/web-restaurant.webp" alt="" width="512" height="320" decoding="async" fetchpriority="low"></div><div class="oc-b"><svg viewBox="140 263 316 316"><use href="#zt-mark"/></svg></div></div></div><div class="oc oc-app" style="--i:3"><div class="oc-in"><div class="oc-f"><img src="/images/fly/app-billing.webp" alt="" width="234" height="480" decoding="async" fetchpriority="low"></div><div class="oc-b"><svg viewBox="140 263 316 316"><use href="#zt-mark"/></svg></div></div></div><div class="oc oc-web" style="--i:4"><div class="oc-in"><div class="oc-f"><i class="oc-bar"><b></b><b></b><b></b></i><img src="/images/fly/web-clinic.webp" alt="" width="512" height="320" decoding="async" fetchpriority="low"></div><div class="oc-b"><svg viewBox="140 263 316 316"><use href="#zt-mark"/></svg></div></div></div><div class="oc oc-app" style="--i:5"><div class="oc-in"><div class="oc-f"><img src="/images/fly/app-khata.webp" alt="" width="234" height="480" decoding="async" fetchpriority="low"></div><div class="oc-b"><svg viewBox="140 263 316 316"><use href="#zt-mark"/></svg></div></div></div><div class="oc oc-web" style="--i:6"><div class="oc-in"><div class="oc-f"><i class="oc-bar"><b></b><b></b><b></b></i><img src="/images/fly/web-store.webp" alt="" width="512" height="320" decoding="async" fetchpriority="low"></div><div class="oc-b"><svg viewBox="140 263 316 316"><use href="#zt-mark"/></svg></div></div></div><div class="oc oc-app" style="--i:7"><div class="oc-in"><div class="oc-f"><img src="/images/fly/app-appointments.webp" alt="" width="234" height="480" decoding="async" fetchpriority="low"></div><div class="oc-b"><svg viewBox="140 263 316 316"><use href="#zt-mark"/></svg></div></div></div><div class="oc oc-web" style="--i:8"><div class="oc-in"><div class="oc-f"><i class="oc-bar"><b></b><b></b><b></b></i><img src="/images/fly/web-catering.webp" alt="" width="512" height="320" decoding="async" fetchpriority="low"></div><div class="oc-b"><svg viewBox="140 263 316 316"><use href="#zt-mark"/></svg></div></div></div><div class="oc oc-app" style="--i:9"><div class="oc-in"><div class="oc-f"><img src="/images/fly/app-drbuild.webp" alt="" width="234" height="480" decoding="async" fetchpriority="low"></div><div class="oc-b"><svg viewBox="140 263 316 316"><use href="#zt-mark"/></svg></div></div></div></div></div></div>
       <div class="ph ph-back"><img src="/work/dr-build-care/stock.jpg" alt="" width="780" height="1688" loading="eager" decoding="async"></div>
       <div class="ph ph-front"><img src="/work/dr-build-care/home.jpg" alt="" width="780" height="1688" loading="eager" decoding="async"></div>
       <div class="hchip hc-a float-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b>Low stock alert</b></div>
@@ -708,8 +682,8 @@ header nav a,.top nav a,.nav a{padding-top:14px;padding-bottom:14px}.sl-nav>butt
 </div>
 
 <!-- SERVICES -->
-<section class="sec on-light home-services" id="services">
-  <div class="wrap">
+<section class="sec on-light home-services zee-sec" id="services">
+  <div class="wrap"><div class="zee-c" aria-hidden="true"><img class="zee-float" src="/images/zee/zee-idea.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
     <div class="sec-head reveal">
       <span class="eyebrow">What we build</span>
       <h2>Everything your business needs to go digital</h2>
@@ -745,8 +719,8 @@ header nav a,.top nav a,.nav a{padding-top:14px;padding-bottom:14px}.sl-nav>butt
 </section>
 
 <!-- DEMOS -->
-<section class="sec sec-soft on-light" id="demos">
-  <div class="wrap">
+<section class="sec sec-soft on-light zee-sec" id="demos">
+  <div class="wrap"><div class="zee-c" aria-hidden="true"><img class="zee-float" src="/images/zee/zee-laptop.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
     <div class="sec-head reveal">
       <span class="eyebrow">See it first</span>
       <h2>Try our live demos</h2>
@@ -777,8 +751,8 @@ setInterval(function(){if(!paused&&!document.hidden&&!matchMedia("(prefers-reduc
 </section>
 
 <!-- PACKAGES TEASER -->
-<section class="sec on-light" id="packages-teaser">
-<div class="wrap">
+<section class="sec on-light zee-sec" id="packages-teaser">
+<div class="wrap"><div class="zee-c" aria-hidden="true"><img class="zee-float" src="/images/zee/zee-offer.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
 <div class="sec-head center reveal">
 <span class="eyebrow">Packages</span>
 <h2>Simple packages. One-time price.</h2>
@@ -791,8 +765,8 @@ setInterval(function(){if(!paused&&!document.hidden&&!matchMedia("(prefers-reduc
 </section>
 
 <!-- WORK TEASER -->
-<section class="sec sec-dark" id="work-teaser">
-<div class="wrap">
+<section class="sec sec-dark zee-sec" id="work-teaser">
+<div class="wrap"><div class="zee-c" aria-hidden="true"><img class="zee-float" src="/images/zee/zee-app.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
 <div class="sec-head reveal">
 <span class="eyebrow">Our work</span>
 <h2>Projects we have built and run</h2>
@@ -808,8 +782,8 @@ setInterval(function(){if(!paused&&!document.hidden&&!matchMedia("(prefers-reduc
 </section>
 
 <!-- WHY BRIEF -->
-<section class="sec sec-soft on-light" id="why-brief">
-<div class="wrap">
+<section class="sec sec-soft on-light zee-sec" id="why-brief">
+<div class="wrap"><div class="zee-c" aria-hidden="true"><img class="zee-float" src="/images/zee/zee-thumbs.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
 <div class="sec-head center reveal">
 <span class="eyebrow">Why ZorbaTech</span>
 <h2>A simpler way to work with a technology partner</h2>
@@ -909,9 +883,7 @@ setInterval(function(){if(!paused&&!document.hidden&&!matchMedia("(prefers-reduc
   </div>
 </footer>
 
-<a class="wa-float hidden" data-wa href="#contact" aria-label="Chat with ZorbaTech on WhatsApp" target="_blank" rel="noopener">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zM17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
-</a>
+<a class="wa-float zee-fab zee-wait hidden" data-wa href="#contact" aria-label="Chat with ZorbaTech on WhatsApp" target="_blank" rel="noopener"><span class="zee-fab-say">Chat on WhatsApp</span><img src="/images/zee/zee-whatsapp.webp" alt="" width="640" height="587" loading="lazy" decoding="async"></a>
 
 <script>
 /* ------------------------------------------------------------------
@@ -1029,5 +1001,6 @@ const CONFIG = {
   tick();setInterval(tick,1000);
 })();
 </script>
+<script>(function(){var f=document.querySelector(".zee-fab");if(!f)return;var shown=false,near=0,els=document.querySelectorAll(".zee-c,.zee-hero,.zee-side,.zee-in");function t(){var w=window.scrollY<380||near>0;f.classList.toggle("zee-wait",w);if(!w&&!shown){shown=true;f.classList.add("zee-intro");setTimeout(function(){f.classList.remove("zee-intro")},5000)}}if("IntersectionObserver"in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){near+=e.isIntersecting?1:-1});near=Math.max(0,near);t()});els.forEach(function(e){o.observe(e)})}t();addEventListener("scroll",t,{passive:true})})();</script>
 </body>
 </html>
