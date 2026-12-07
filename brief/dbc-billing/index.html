@@ -8,7 +8,7 @@
 <title>Billing and Labour Attendance Requirements | Dr Build Care</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600&family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0D0C2B;--navy2:#17164a;--lime:#C6F432;--amber:#FFB020;--bg:#F5F6FB;--ink:#16163A;--mut:#6A6C8A;--line:#DDE0EE;--err:#D63A3A;color-scheme:light}
 *{box-sizing:border-box}
@@ -43,6 +43,10 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy2);b
 .opt input:checked+span{background:var(--navy);color:#fff;border-color:var(--navy)}
 .opt input:focus-visible+span{outline:2px solid var(--amber);outline-offset:2px}
 .opt input[type=checkbox]:checked+span::before{content:"✓ ";color:var(--lime)}
+.ta{display:block;font:500 13.5px/1.35 "Noto Sans Tamil",Inter,sans-serif;color:var(--mut);margin-top:2px}
+.opt .ta{font-size:12.5px;margin-top:0;color:inherit;opacity:.8}
+.card h2 .ta{font-size:15px;font-weight:500;margin-top:3px}
+header .ta-h{display:block;font:600 clamp(18px,4.5vw,24px)/1.3 "Noto Sans Tamil",Outfit,sans-serif;color:#c9cbe8;margin-top:10px}
 .err{border-color:var(--err)!important}
 .msg{color:var(--err);font-size:14px;min-height:20px;margin-top:10px}
 .bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
@@ -63,9 +67,9 @@ footer a{color:var(--navy)}
 <body>
 <header><div class="wrap">
   <a class="brand" href="https://zorbatech.in"><i></i>ZorbaTech</a>
-  <h1>Billing and <em>labour attendance</em> for Dr Build Care</h1>
-  <p>This takes about 5 minutes. Your answers help us build exactly what your team needs and give you a clear price and timeline. Skip anything you are not sure about.</p>
-  <div class="chips"><span>Invoicing</span><span>Labour attendance</span><span>No payment needed</span></div>
+  <h1>Billing and <em>labour attendance</em> for Dr Build Care<span class="ta-h">Dr Build Care-க்கான இன்வாய்ஸிங் மற்றும் ஆள்கள் வருகைப் பதிவு</span></h1>
+  <p>This takes about 5 minutes. Your answers help us build exactly what your team needs and give you a clear price and timeline. Skip anything you are not sure about.<br><span style="display:block;margin-top:8px;font-family:'Noto Sans Tamil',Inter,sans-serif">இதற்கு சுமார் 5 நிமிடம் ஆகும். உங்கள் பதில்கள் உங்கள் குழுவுக்கு தேவையானதை சரியாக உருவாக்கவும், தெளிவான விலை மற்றும் காலத்தை தரவும் உதவும். தெரியாததை விட்டுவிடலாம்.</span></p>
+  <div class="chips"><span>Invoicing · இன்வாய்ஸிங்</span><span>Labour attendance · வருகைப் பதிவு</span><span>No payment needed · கட்டணம் இல்லை</span></div>
 </div></header>
 
 <main><div class="wrap" id="formWrap">
@@ -73,7 +77,7 @@ footer a{color:var(--navy)}
 <div id="done"></div>
 </div></main>
 
-<div class="bar" id="bar"><div class="wrap"><small>Tap <b>Send</b> to submit. We will contact you on WhatsApp.</small><button class="btn btn-lime" id="go" type="button">Send my details</button></div></div>
+<div class="bar" id="bar"><div class="wrap"><small>We will contact you on WhatsApp.<br>WhatsApp-ல் தொடர்பு கொள்வோம்.</small><button class="btn btn-lime" id="go" type="button">Send · அனுப்பு</button></div></div>
 <footer>© ZorbaTech · <a href="https://zorbatech.in">zorbatech.in</a></footer>
 
 <script>
@@ -81,6 +85,49 @@ footer a{color:var(--navy)}
 const WA="918610212131";
 const API="https://zorbatech-briefs.bg-manu6.workers.dev"; // Worker URL
 /* ---- form definition ---- */
+const TA={
+"About you":"உங்களைப் பற்றி","So we know who to talk to.":"யாரிடம் பேசுவது என்று தெரிந்துகொள்ள.",
+"Invoicing and billing":"இன்வாய்ஸ் மற்றும் பில்லிங்","How you bill your customers today, and how you want it to work.":"இப்போது எப்படி பில் போடுகிறீர்கள், எப்படி இருக்க வேண்டும் என்பதற்கு.",
+"Labour attendance":"ஆள்கள் வருகைப் பதிவு","How you track workers and their wages.":"தொழிலாளர்களையும் அவர்கள் சம்பளத்தையும் எப்படி கணக்கிடுகிறீர்கள்.",
+"How you will use it":"எப்படிப் பயன்படுத்துவீர்கள்","So we build it the way your team works.":"உங்கள் குழு வேலை செய்யும் முறைக்கு ஏற்ப உருவாக்க.",
+"Timeline":"காலஅளவு","Helps us plan. There is no obligation.":"திட்டமிட உதவும். எந்த கடமையும் இல்லை.",
+"Your name":"உங்கள் பெயர்","WhatsApp number":"WhatsApp எண்","Your role":"உங்கள் பொறுப்பு","Owner":"உரிமையாளர்","Manager":"மேலாளர்","Accountant":"கணக்காளர்","Other":"மற்றவை",
+"Best time for a call":"அழைக்க சிறந்த நேரம்","Morning":"காலை","Afternoon":"மதியம்","Evening":"மாலை","Only WhatsApp, please":"WhatsApp மட்டும் போதும்",
+"How do you make invoices today?":"இப்போது இன்வாய்ஸ் எப்படி போடுகிறீர்கள்?","Handwritten bill book":"கையால் எழுதும் பில் புத்தகம்","Excel / Word":"Excel / Word","Tally":"Tally","Vyapar / Busy / other software":"Vyapar / Busy / வேறு மென்பொருள்","Not billing properly yet":"இன்னும் ஒழுங்காக பில் போடவில்லை",
+"Who do you bill?":"யாருக்கு பில் போடுகிறீர்கள்?","Dealers / distributors":"டீலர்கள் / விநியோகஸ்தர்கள்","Contractors and builders":"ஒப்பந்தக்காரர்கள் மற்றும் கட்டுநர்கள்","Retail customers":"சில்லறை வாடிக்கையாளர்கள்","Companies / projects":"நிறுவனங்கள் / திட்டங்கள்",
+"How many invoices per month?":"மாதம் எத்தனை இன்வாய்ஸ்?","Under 50":"50-க்கு குறைவு","Under 10":"10-க்கு குறைவு","500+":"500-க்கு மேல்",
+"Type of bill":"பில் வகை","GST tax invoice":"GST வரி இன்வாய்ஸ்","Non-GST bill":"GST இல்லாத பில்","Both":"இரண்டும்",
+"Which documents do you need?":"எந்த ஆவணங்கள் வேண்டும்?","Tax invoice":"வரி இன்வாய்ஸ்","Quotation / estimate":"விலைப்புள்ளி / மதிப்பீடு","Delivery challan":"டெலிவரி சலான்","Proforma invoice":"ப்ரோஃபார்மா இன்வாய்ஸ்","Credit note / sales return":"கிரெடிட் நோட் / விற்பனை திரும்பல்","Purchase bill entry":"கொள்முதல் பில் பதிவு","E-way bill details":"இ-வே பில் விவரம்",
+"What should appear on the invoice?":"இன்வாய்ஸில் என்ன இருக்க வேண்டும்?","Company logo":"நிறுவன லோகோ","GSTIN and HSN codes":"GSTIN மற்றும் HSN குறியீடுகள்","Item discount":"பொருள் தள்ளுபடி","Transport / loading charges":"போக்குவரத்து / ஏற்றுக் கூலி","Round-off":"ரவுண்ட்-ஆஃப்","Bank details and UPI QR":"வங்கி விவரம் மற்றும் UPI QR","Terms and conditions":"விதிமுறைகள்","Customer site / project name":"வாடிக்கையாளர் தளம் / திட்ட பெயர்",
+"Link with your stock app":"ஸ்டாக் ஆப்புடன் இணைப்பு","You already use the Dr Build Care stock app":"நீங்கள் ஏற்கனவே Dr Build Care ஸ்டாக் ஆப்பை பயன்படுத்துகிறீர்கள்","Pick products from the stock app and reduce stock automatically":"ஸ்டாக் ஆப்பிலிருந்து பொருட்களை எடுத்து ஸ்டாக் தானாக குறையட்டும்","Keep billing separate from stock":"பில்லிங் தனியாக இருக்கட்டும்","Not sure, suggest":"தெரியவில்லை, நீங்களே பரிந்துரைக்கவும்",
+"Payments and dues":"பணம் மற்றும் பாக்கி","Part payments":"பகுதி பணம்","Customer outstanding / ledger":"வாடிக்கையாளர் பாக்கி / கணக்கு","Due-date reminders on WhatsApp":"WhatsApp-ல் நினைவூட்டல்","Payment modes (cash / UPI / bank / cheque)":"பணம் செலுத்தும் முறை (ரொக்கம் / UPI / வங்கி / காசோலை)","Not needed":"தேவையில்லை",
+"Invoice numbering":"இன்வாய்ஸ் எண்","Number format you want, and if you have more than one branch":"விரும்பும் எண் வடிவம், ஒன்றுக்கு மேற்பட்ட கிளை இருந்தால் அதையும் சொல்லுங்கள்",
+"How will you share invoices?":"இன்வாய்ஸை எப்படி பகிர்வீர்கள்?","PDF on WhatsApp":"WhatsApp-ல் PDF","Print A4":"A4 பிரிண்ட்","Print thermal (small roll)":"தெர்மல் பிரிண்ட் (சிறிய ரோல்)","Email":"மின்னஞ்சல்",
+"Reports you need":"தேவையான அறிக்கைகள்","Daily / monthly sales":"தினசரி / மாதாந்திர விற்பனை","GST summary (GSTR-1 data)":"GST சுருக்கம் (GSTR-1)","Customer-wise outstanding":"வாடிக்கையாளர் வாரியான பாக்கி","Product-wise sales":"பொருள் வாரியான விற்பனை","Profit report":"லாப அறிக்கை","Export to Excel for my accountant":"கணக்காளருக்கு Excel",
+"Do you have old customer or product lists to import?":"பழைய வாடிக்கையாளர் / பொருள் பட்டியல் உள்ளதா?","Yes, Excel":"ஆம், Excel-ல்","Yes, in Tally / other software":"ஆம், Tally / வேறு மென்பொருளில்","No, start fresh":"இல்லை, புதிதாக தொடங்குவோம்",
+"How many labourers or workers?":"எத்தனை தொழிலாளர்கள்?","10 – 30":"10 – 30","100+":"100-க்கு மேல்",
+"Where do they work?":"எங்கே வேலை செய்கிறார்கள்?","Shop / godown":"கடை / கிடங்கு","Customer sites":"வாடிக்கையாளர் தளங்கள்","Factory / plant":"தொழிற்சாலை","More than one location":"ஒன்றுக்கு மேற்பட்ட இடம்",
+"How many locations or sites?":"எத்தனை இடங்கள் / தளங்கள்?",
+"Type of workers":"தொழிலாளர் வகை","Daily wage":"தினக்கூலி","Monthly salary":"மாத சம்பளம்","Contract (through a contractor)":"ஒப்பந்தம் (ஒப்பந்ததாரர் மூலம்)","Helpers / loaders":"உதவியாளர்கள் / சுமை தூக்குபவர்கள்","Drivers":"ஓட்டுநர்கள்",
+"Who will mark attendance?":"வருகையை யார் பதிவு செய்வார்?","Supervisor at each site":"ஒவ்வொரு தளத்திலும் மேற்பார்வையாளர்","Every worker marks his own":"ஒவ்வொருவரும் தானே பதிவு செய்வார்","Not decided":"முடிவு செய்யவில்லை",
+"How should attendance be marked?":"வருகையை எப்படி பதிவு செய்ய வேண்டும்?","Simple tap (present / absent)":"எளிய தட்டல் (வந்தார் / வரவில்லை)","Half-day":"அரை நாள்","Overtime hours":"கூடுதல் நேரம் (OT)","Check-in and check-out time":"வருகை மற்றும் புறப்பாடு நேரம்","Not sure, suggest":"தெரியவில்லை, பரிந்துரைக்கவும்",
+"Do your workers have smartphones?":"தொழிலாளர்களிடம் ஸ்மார்ட்போன் உள்ளதா?","Most of them":"பெரும்பாலோரிடம்","Some of them":"சிலரிடம்","No, only the supervisor has a phone":"இல்லை, மேற்பார்வையாளரிடம் மட்டும்",
+"Do you want attendance to be confirmed as proof?":"வருகையை ஆதாரமாக உறுதி செய்ய வேண்டுமா?","Needs the phone camera and location permission. We will explain how it works.":"போன் கேமரா மற்றும் இருப்பிட அனுமதி தேவை. எப்படி வேலை செய்யும் என்று நாங்கள் விளக்குவோம்.","GPS location saved with every entry":"ஒவ்வொரு பதிவிலும் GPS இருப்பிடம்","Allow only inside the site area (geofence)":"தள எல்லைக்குள் மட்டும் அனுமதி","Selfie photo at check-in":"வரும்போது செல்ஃபி படம்","Photo taken by the supervisor":"மேற்பார்வையாளர் எடுக்கும் படம்","No, a simple tap is enough":"வேண்டாம், எளிய தட்டல் போதும்",
+"Should the owner be able to see the photo and location later?":"உரிமையாளர் படம் மற்றும் இருப்பிடத்தை பின்னர் பார்க்க வேண்டுமா?","Yes, for every entry":"ஆம், ஒவ்வொரு பதிவுக்கும்","Only when something looks wrong":"சந்தேகம் வரும்போது மட்டும்","Not needed":"தேவையில்லை",
+"How are wages calculated?":"சம்பளம் எப்படி கணக்கிடப்படுகிறது?","Fixed daily rate":"நிலையான தினக்கூலி","Different rate per worker":"ஆளுக்கு ஆள் வேறு விகிதம்","Overtime rate":"கூடுதல் நேர விகிதம்","Per piece / per task":"எண்ணிக்கை / வேலை வாரியாக",
+"Advances and deductions":"முன்பணம் மற்றும் பிடித்தம்","Advance payments":"முன்பணம்","Loan with monthly cut":"மாதந்தோறும் பிடிக்கும் கடன்","Fine / deduction":"அபராதம் / பிடித்தம்",
+"When do you pay?":"எப்போது சம்பளம் கொடுக்கிறீர்கள்?","Daily":"தினமும்","Weekly":"வாரந்தோறும்","Fortnightly":"15 நாளுக்கு ஒருமுறை","Monthly":"மாதந்தோறும்",
+"Monthly attendance sheet":"மாதாந்திர வருகைத் தாள்","Wage / pay sheet":"சம்பளத் தாள்","Worker-wise advance balance":"தொழிலாளர் வாரியான முன்பண பாக்கி","Site-wise labour cost":"தளம் வாரியான ஆள் செலவு","PDF or Excel download":"PDF அல்லது Excel பதிவிறக்கம்",
+"Language for supervisors":"மேற்பார்வையாளர்களுக்கான மொழி","English":"ஆங்கிலம்","Tamil":"தமிழ்","English + Tamil":"ஆங்கிலம் + தமிழ்",
+"Is mobile network weak at your sites?":"தளங்களில் மொபைல் நெட்வொர்க் பலவீனமா?","Yes, it must work offline":"ஆம், இணையம் இல்லாமலும் வேலை செய்ய வேண்டும்","Sometimes":"சில நேரம்","No, network is fine":"இல்லை, நெட்வொர்க் நன்றாக உள்ளது",
+"Where should these features be?":"இந்த வசதிகள் எங்கே இருக்க வேண்டும்?","Inside the existing Dr Build Care stock app":"தற்போதைய Dr Build Care ஸ்டாக் ஆப்புக்குள்ளேயே","A separate app":"தனி ஆப்","Not sure, suggest the best way":"தெரியவில்லை, சிறந்த வழியை பரிந்துரைக்கவும்",
+"How many people will use it?":"எத்தனை பேர் பயன்படுத்துவார்கள்?","Just me":"நான் மட்டும்","More than 15":"15-க்கு மேல்",
+"Who can do what?":"யார் என்ன செய்யலாம்?","Owner sees everything":"உரிமையாளர் எல்லாவற்றையும் பார்க்கலாம்","Staff can create invoices but not edit prices":"ஊழியர் இன்வாய்ஸ் போடலாம், விலை மாற்ற முடியாது","Supervisors can only mark attendance":"மேற்பார்வையாளர் வருகை மட்டும் பதிவு செய்யலாம்","Accountant can view reports only":"கணக்காளர் அறிக்கைகளை மட்டும் பார்க்கலாம்",
+"Phones your team uses":"குழு பயன்படுத்தும் போன்கள்","Computer / laptop":"கணினி / லேப்டாப்",
+"Which one first?":"எது முதலில் வேண்டும்?","Invoicing first":"இன்வாய்ஸிங் முதலில்","Labour attendance first":"வருகைப் பதிவு முதலில்","Both together":"இரண்டும் சேர்த்து",
+"When do you need it?":"எப்போது வேண்டும்?","Within 2 weeks":"2 வாரத்துக்குள்","Within a month":"ஒரு மாதத்துக்குள்","1 to 3 months":"1 முதல் 3 மாதம்","No rush":"அவசரமில்லை",
+"Anything else we should know?":"வேறு ஏதாவது தெரிவிக்க வேண்டுமா?"};
+const TL=k=>TA[k]?`<span class="ta">${TA[k]}</span>`:"",TO=k=>TA[k]&&TA[k]!==k?`<em class="ta">${TA[k]}</em>`:"";
 const S=[
  {t:"About you",s:"So we know who to talk to.",q:[
   {id:"name",l:"Your name",type:"text",req:1,ph:"Full name"},
@@ -121,16 +168,16 @@ const S=[
   {id:"users",l:"How many people will use it?",type:"radio",o:["Just me","2 – 5","6 – 15","More than 15"]},
   {id:"perm",l:"Who can do what?",type:"check",o:["Owner sees everything","Staff can create invoices but not edit prices","Supervisors can only mark attendance","Accountant can view reports only"]},
   {id:"dev",l:"Phones your team uses",type:"check",o:["Android","iPhone","Computer / laptop"]}]},
- {t:"Timeline and budget",s:"Helps us plan. There is no obligation.",q:[
+ {t:"Timeline",s:"Helps us plan. There is no obligation.",q:[
   {id:"first",l:"Which one first?",type:"radio",o:["Invoicing first","Labour attendance first","Both together"]},
   {id:"when",l:"When do you need it?",type:"radio",o:["Within 2 weeks","Within a month","1 to 3 months","No rush"]},
   {id:"notes",l:"Anything else we should know?",type:"textarea",ph:"Special needs, problems you face today, ideas. You can write in Tamil or English."}]}
 ];
 const f=document.getElementById("f");
 let n=0;
-f.innerHTML=S.map((s,si)=>`<section class="card"><h2><b>${si+1}</b>${s.t}</h2><div class="sub">${s.s}</div>`+s.q.map(q=>{
-  const lab=`${q.l}${q.req?' <span class="req">*</span>':""}${q.hint?`<small>${q.hint}</small>`:""}`;let inp;
-  if(q.type==="radio"||q.type==="check"){const t=q.type==="radio"?"radio":"checkbox";inp=`<div class="opts" data-id="${q.id}">`+q.o.map(o=>`<label class="opt"><input type="${t}" name="${q.id}" value="${o.replace(/"/g,"&quot;")}"><span>${o}</span></label>`).join("")+`</div>`}
+f.innerHTML=S.map((s,si)=>`<section class="card"><h2><b>${si+1}</b><span>${s.t}${TO(s.t)}</span></h2><div class="sub">${s.s}${TA[s.s]?` · ${TA[s.s]}`:""}</div>`+s.q.map(q=>{
+  const lab=`${q.l}${q.req?' <span class="req">*</span>':""}${TL(q.l)}${q.hint?`<small>${q.hint}${TA[q.hint]?` · ${TA[q.hint]}`:""}</small>`:""}`;let inp;
+  if(q.type==="radio"||q.type==="check"){const t=q.type==="radio"?"radio":"checkbox";inp=`<div class="opts" data-id="${q.id}">`+q.o.map(o=>`<label class="opt"><input type="${t}" name="${q.id}" value="${o.replace(/"/g,"&quot;")}"><span>${o}${TO(o)}</span></label>`).join("")+`</div>`}
   else if(q.type==="textarea")inp=`<textarea id="${q.id}" placeholder="${q.ph||""}"></textarea>`;
   else inp=`<input id="${q.id}" type="${q.type}" placeholder="${q.ph||""}" ${q.type==="tel"?'inputmode="numeric" autocomplete="tel"':""}${q.id==="name"?' autocomplete="name"':""}${q.id==="email"?' autocomplete="email"':""}>`;
   return `<div class="q">${q.type==="radio"||q.type==="check"?`<div class="l">${lab}</div>`:`<label for="${q.id}">${lab}</label>`}${inp}</div>`}).join("")+`</section>`).join("")+`<div class="msg" id="msg" role="alert"></div>`;
@@ -146,17 +193,17 @@ const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 document.getElementById("go").onclick=async()=>{
   const nm=document.getElementById("name"),ph=document.getElementById("phone");[nm,ph].forEach(x=>x.classList.remove("err"));
   const digits=ph.value.replace(/\D/g,"").slice(-10);let m="";
-  if(!nm.value.trim()){nm.classList.add("err");m="Please enter your name.";nm.focus()}
-  else if(!/^[6-9]\d{9}$/.test(digits)){ph.classList.add("err");m="Please enter a valid 10-digit WhatsApp number.";ph.focus()}
+  if(!nm.value.trim()){nm.classList.add("err");m="Please enter your name. / பெயரை உள்ளிடவும்.";nm.focus()}
+  else if(!/^[6-9]\d{9}$/.test(digits)){ph.classList.add("err");m="Please enter a valid 10-digit WhatsApp number. / சரியான 10 இலக்க WhatsApp எண்ணை உள்ளிடவும்.";ph.focus()}
   document.getElementById("msg").textContent=m;if(m){document.getElementById("msg").scrollIntoView({block:"center",behavior:"smooth"});return}
   const text=build(),url=`https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
   const btn=document.getElementById("go");btn.disabled=true;btn.textContent="Sending…";
   let saved=false;
   if(!API.includes("REPLACE")){try{const r=await fetch(API+"/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind:"dbc-billing",name:nm.value.trim(),phone:digits,website:"",sections:sections()})});saved=r.ok&&(await r.json()).ok}catch(x){}}
-  btn.disabled=false;btn.textContent="Send my details";
+  btn.disabled=false;btn.textContent="Send · அனுப்பு";
   f.style.display="none";document.getElementById("bar").style.display="none";
   const d=document.getElementById("done");d.style.display="block";
-  d.innerHTML=saved?`<div class="card"><div class="ok">✓</div><h2 style="justify-content:center">Thank you, ${esc(nm.value.trim())}!</h2><p class="sub" style="font-size:15px">We have received your details. We will contact you on WhatsApp shortly with questions, a plan and a price.</p>
+  d.innerHTML=saved?`<div class="card"><div class="ok">✓</div><h2 style="justify-content:center">Thank you, ${esc(nm.value.trim())}! · நன்றி!</h2><p class="sub" style="font-size:15px">We have received your details. We will contact you on WhatsApp shortly.<br>உங்கள் விவரங்கள் கிடைத்தன. விரைவில் WhatsApp-ல் தொடர்பு கொள்கிறோம்.</p>
    <div style="display:grid;gap:10px;margin:16px 0"><a class="btn btn-wa" href="https://wa.me/${WA}?text=${encodeURIComponent("Hi, I have filled the billing and labour attendance requirement form.")}" target="_blank" rel="noopener">Say hi on WhatsApp</a></div></div>`
   :`<div class="card"><div class="ok">✓</div><h2 style="justify-content:center">Almost done!</h2><p class="sub" style="font-size:15px">Tap the green button. WhatsApp will open with your answers ready, then press send. We will reply with questions, a plan and a price.</p>
    <div style="display:grid;gap:10px;margin:16px 0"><a class="btn btn-wa" href="${url}" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn btn-line" id="cp" type="button">Copy my answers</button><button class="btn btn-line" id="ed" type="button">← Edit my answers</button></div>
