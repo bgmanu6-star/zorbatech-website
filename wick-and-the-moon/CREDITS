@@ -1,0 +1,12 @@
+Wick and the Moon: third-party material
+
+Fonts
+- Shrikhand, SIL Open Font License 1.1 (fonts/OFL-shrikhand.txt), github.com/google/fonts
+- Limelight, SIL Open Font License 1.1 (fonts/OFL-limelight.txt), github.com/google/fonts
+
+Music samples (the score itself is original, see score.py)
+Samples (CC0): VS Chamber Orchestra: Community Edition (Versilian Studios), Versilian Community Sample Library (Versilian Studios)
+
+Drawing code
+- engine/ is adapted from the Lemo-Opuscar library (github.com/lemomo-ai/lemo-opuscar), MIT licence, see engine/LICENSE-MIT.txt
+All sound effects are synthesised in mix.py. No voice, no generated images.

@@ -1,0 +1,11 @@
+import * as T from './engine/toon.js';
+import { makeFilm, post } from './engine/film.js';
+import { init, draw } from './scenes.js';
+import { DUR, EV, SECS, at } from './timeline.js';
+await document.fonts.load('40px Shrikhand'); await document.fonts.load('40px Limelight');
+const F = makeFilm(document.getElementById('c')); T.init(F.scene); init(F.scene);
+const cuts = [...SECS.slice(1).map(s => s.t), at('dark', 6)];
+window.DUR = DUR; window.EV = EV;
+window.TEXTS = t => { const o = [], a = (id, text, b0, b1, s, y) => { if (t >= at(s, b0) && t < at(s, b1)) o.push({ id, text, x0: 400, x1: 1500, y0: y, y1: y + 100 }); }; a('title', 'Wick and the Moon', 6, 12, 'open', 750); a('sub', 'A LITTLE LIGHT MUSIC', 6, 12, 'open', 950); a('end', 'The End', 14, 23, 'again', 230); return o; };
+window.render = t => { t = Math.min(t, DUR - 1e-4); const s = F.sg; s.setTransform(1, 0, 0, 1, 0, 0); s.globalAlpha = 1; s.fillStyle = '#000'; s.fillRect(0, 0, 1920, 1080); draw(t); const c = cuts.some(q => t >= q - 1e-4 && t < q + .04); post(F, t, { jump: c ? 4 : 0 }); };
+window.READY = true;
